@@ -51,6 +51,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-release-gates
+  cancel-in-progress: false
+
 jobs:
   release-meta:
     name: Resolve release metadata (tag / stable / prerelease)
@@ -427,7 +431,7 @@ jobs:
           docker compose -p ig-emulator logs api >&2 || true
           exit 1
       - name: Boot emulator and run real remote vertical slice
-        uses: reactivecircus/android-emulator-runner@v2.37.0 # v2.37.0
+        uses: reactivecircus/android-emulator-runner@v2.38.0 # v2.37.0
         with:
           api-level: 35
           target: google_apis
@@ -521,7 +525,7 @@ jobs:
         with:
           toolchain: stable
       - name: Install cargo-audit
-        uses: taiki-e/install-action@main
+        uses: taiki-e/install-action@v2.90.1
         with:
           tool: cargo-audit
       - name: Audit Rust dependencies (high-confidence advisories)
@@ -835,7 +839,7 @@ jobs:
           echo "Desktop A a_create: PASS"
       - name: Boot Android emulator — B slices + A revoke orchestration (§10, layer 2)
         if: needs.release-meta.outputs.is_stable == 'true'
-        uses: reactivecircus/android-emulator-runner@v2.37.0 # v2.37.0
+        uses: reactivecircus/android-emulator-runner@v2.38.0 # v2.37.0
         with:
           api-level: 35
           target: google_apis
@@ -1188,7 +1192,7 @@ jobs:
           test -s dist/release/interest-growth-android-arm64.apk
           cp dist/release/interest-growth-android-arm64.apk dist/sbom-input/
       - name: Generate candidate SBOM
-        uses: anchore/sbom-action@v0.24.0
+        uses: anchore/sbom-action@v0.24.3
         with:
           path: dist/sbom-input
           format: spdx-json
