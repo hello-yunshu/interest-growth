@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v7.0.1 # v7.0.1
       - uses: actions/setup-python@v7.0.0 # v7.0.0
         with: { python-version: '3.13' }
-      - uses: actions/setup-node@v7.0.0 # v7.0.0
+      - uses: actions/setup-node@v7.2.0 # v7.0.0
         with: { node-version: '22' }
       - uses: dtolnay/rust-toolchain@stable # v1 (latest stable release)
         with: { targets: '${{ matrix.target }}' }
