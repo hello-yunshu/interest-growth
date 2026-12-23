@@ -126,7 +126,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7.0.1 # v7.0.1
       - name: Set up Node
-        uses: actions/setup-node@v7.0.0 # v7.0.0
+        uses: actions/setup-node@v7.2.0 # v7.0.0
         with:
           node-version: "22"
           cache: npm
@@ -160,7 +160,7 @@ jobs:
         with:
           toolchain: stable
       - name: Set up Node
-        uses: actions/setup-node@v7.0.0 # v7.0.0
+        uses: actions/setup-node@v7.2.0 # v7.0.0
         with:
           node-version: "22"
           cache: npm
@@ -215,7 +215,7 @@ jobs:
             --ignore-vuln CVE-2026-114612 \
             --ignore-vuln GHSA-g5ff-637f-6q2m
       - name: Set up Node
-        uses: actions/setup-node@v7.0.0 # v7.0.0
+        uses: actions/setup-node@v7.2.0 # v7.0.0
         with:
           node-version: "22"
           cache: npm
